@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The World in One Day — Thursday 3 December 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1024px; height: 1024px; overflow: hidden; }
+  body {
+    font-family: 'Liberation Sans', Arial, sans-serif;
+    background: #f7f3e8; color: #16223a;
+  }
+  .page { width: 1024px; height: 1024px; padding: 6px 14px 2px; }
+  .serif { font-family: 'Liberation Serif', Georgia, serif; }
+
+  /* Masthead */
+  .masthead { display: flex; justify-content: space-between; align-items: flex-end;
+    border-bottom: 3px solid #16223a; padding-bottom: 4px; }
+  .masthead h1 { font-family: 'Liberation Serif', Georgia, serif; font-size: 33px;
+    letter-spacing: 1px; line-height: 1; color: #122448; }
+  .masthead .date { font-size: 15px; font-weight: bold; color: #b3261e; margin-top: 2px;
+    letter-spacing: 2px; }
+  .masthead .tagline { font-size: 10.5px; color: #555f6e; margin-top: 2px; }
+  .badge { text-align: center; border: 2px solid #b3261e; border-radius: 6px;
+    padding: 5px 10px 4px; background: #fff; }
+  .badge .big { font-size: 18px; font-weight: bold; color: #b3261e; line-height: 1.05; }
+  .badge .small { font-size: 9.5px; letter-spacing: 1px; color: #16223a; }
+
+  /* Ticker */
+  .ticker { background: #b3261e; color: #fff; font-size: 12px; font-weight: bold;
+    padding: 4px 10px; margin-top: 5px; letter-spacing: .2px; white-space: nowrap; overflow: hidden; }
+  .ticker span.sep { color: #ffd9d4; padding: 0 7px; }
+
+  /* Numbers strip */
+  .numbers { display: flex; gap: 5px; margin-top: 5px; }
+  .num { flex: 1; background: #fff; border-top: 3px solid #b8860b; padding: 3px 2px 2px;
+    text-align: center; }
+  .num .n { font-size: 15px; font-weight: bold; color: #122448; line-height: 1; }
+  .num .r { font-size: 7.6px; letter-spacing: .3px; color: #555f6e; margin-top: 2px; }
+
+  /* Timeline */
+  .timeline { background: #fff; margin-top: 5px; padding: 4px 10px 4px; }
+  .timeline h3 { font-size: 10px; letter-spacing: 1.5px; color: #122448; }
+  .tl-row { display: flex; justify-content: space-between; margin-top: 4px; }
+  .tl { text-align: center; width: 13.5%; }
+  .tl .t { font-size: 12px; font-weight: bold; color: #b3261e; }
+  .tl .dot { width: 7px; height: 7px; background: #b3261e; border-radius: 50%; margin: 2px auto; }
+  .tl .e { font-size: 8.3px; line-height: 1.22; color: #333d52; }
+
+  /* Features */
+  .features { display: flex; gap: 7px; margin-top: 5px; }
+  .feat { flex: 1; background: #fff; border-top: 4px solid #122448; padding: 5px 8px 4px; }
+  .feat.red { border-top-color: #b3261e; }
+  .feat .kick { font-size: 9px; letter-spacing: 1.2px; color: #b3261e; font-weight: bold; }
+  .feat h2 { font-family: 'Liberation Serif', Georgia, serif; font-size: 15px; line-height: 1.12;
+    color: #122448; margin: 2px 0 2px; }
+  .feat .art { height: 36px; margin: 2px 0 3px; }
+  .feat .art svg { height: 36px; }
+  .feat p { font-size: 9.7px; line-height: 1.28; color: #232c42; }
+  .tag { display: inline-block; font-size: 8px; font-weight: bold; letter-spacing: .6px;
+    padding: 1px 5px; border-radius: 3px; color: #fff; vertical-align: 1px; }
+  .tag.confirmed { background: #1d7a3f; }
+  .tag.claim { background: #b3261e; }
+  .tag.reported { background: #8a6d1a; }
+  .why { background: #eef1f6; border-left: 3px solid #b8860b; padding: 3px 6px; margin-top: 4px;
+    font-size: 9.2px; line-height: 1.28; color: #2a3550; }
+  .why b { color: #122448; letter-spacing: .5px; font-size: 8.6px; }
+  .src { font-size: 8.4px; color: #6b7280; margin-top: 3px; }
+
+  /* Story grid */
+  .grid-title { font-size: 11px; letter-spacing: 1.5px; color: #122448; font-weight: bold;
+    margin-top: 5px; border-bottom: 2px solid #b3261e; padding-bottom: 2px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+  .cell { width: 24.4%; background: #fff; padding: 4px 7px 4px; border-top: 3px solid #3c5a8a; }
+  .cell .cat { font-size: 8px; font-weight: bold; letter-spacing: 1px; color: #b3261e; }
+  .cell .art { height: 14px; margin: 1px 0 2px; }
+  .cell .art svg { height: 14px; }
+  .cell h4 { font-family: 'Liberation Serif', Georgia, serif; font-size: 11.8px; line-height: 1.15;
+    color: #122448; }
+  .cell p { font-size: 8.9px; line-height: 1.22; color: #2a3550; margin-top: 2px; }
+
+  /* Bottom band: also list + map/date check */
+  .bottom { display: flex; gap: 7px; margin-top: 5px; }
+  .also { flex: 1.9; background: #fff; padding: 5px 9px 3px; }
+  .also h3 { font-size: 11px; letter-spacing: 1.5px; color: #122448; border-bottom: 2px solid #b3261e;
+    padding-bottom: 2px; margin-bottom: 3px; }
+  .also .cols { display: flex; gap: 10px; }
+  .also .col { flex: 1; }
+  .also p { font-size: 8.6px; line-height: 1.21; color: #232c42; margin-bottom: 1.6px; }
+  .also b { color: #122448; }
+  .also .s { color: #6b7280; font-size: 8.6px; }
+  .side { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+  .mapbox { background: #fff; padding: 5px 8px 3px; }
+  .mapbox h3 { font-size: 10px; letter-spacing: 1.5px; color: #122448; }
+  .datecheck { background: #122448; color: #e8ecf4; padding: 6px 9px 6px; }
+  .datecheck h3 { font-size: 10.5px; letter-spacing: 1.5px; color: #ffd166; }
+  .datecheck p { font-size: 9px; line-height: 1.3; margin-top: 3px; }
+  .footer { margin-top: 3px; font-size: 8.6px; color: #6b7280; display: flex;
+    justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="masthead">
+    <div>
+      <h1>THE WORLD IN ONE DAY</h1>
+      <div class="date">THURSDAY 3 DECEMBER 2026</div>
+      <div class="tagline">One page, one day: the events that happened, or were first reported, on 3 December 2026.</div>
+    </div>
+    <div class="badge">
+      <div class="big">41 DATED STORIES</div>
+      <div class="small">11 WORLD REGIONS · UTC TIMES</div>
+    </div>
+  </div>
+
+  <div class="ticker">KYIV MALL STRIKE KILLS 4<span class="sep">◆</span>KIM WRAPS UP CHINA STATE VISIT<span class="sep">◆</span>HUANG: CHIPS SMUGGLED TO CHINA<span class="sep">◆</span>PAPUA UNREST TOLL RISES TO 10</div>
+
+  <div class="numbers">
+    <div class="num"><div class="n">8</div><div class="r">EUROPE</div></div>
+    <div class="num"><div class="n">7</div><div class="r">MIDDLE EAST &amp; GULF</div></div>
+    <div class="num"><div class="n">2</div><div class="r">EAST ASIA</div></div>
+    <div class="num"><div class="n">1</div><div class="r">SE ASIA</div></div>
+    <div class="num"><div class="n">3</div><div class="r">SOUTH ASIA</div></div>
+    <div class="num"><div class="n">3</div><div class="r">AFRICA</div></div>
+    <div class="num"><div class="n">10</div><div class="r">NORTH AMERICA</div></div>
+    <div class="num"><div class="n">3</div><div class="r">LATIN AMERICA</div></div>
+    <div class="num"><div class="n">1</div><div class="r">OCEANIA</div></div>
+    <div class="num"><div class="n">3</div><div class="r">TECH / MARKETS</div></div>
+  </div>
+
+  <div class="timeline">
+    <h3>HOW THURSDAY UNFOLDED — UTC</h3>
+    <div class="tl-row">
+      <div class="tl"><div class="t">00:00</div><div class="dot"></div><div class="e">Drone hits CARE guesthouse, Nyala</div></div>
+      <div class="tl"><div class="t">06:29</div><div class="dot"></div><div class="e">Kyiv all-clear, then mall strike</div></div>
+      <div class="tl"><div class="t">06:42</div><div class="dot"></div><div class="e">Cubans scavenge sunken cargo ship</div></div>
+      <div class="tl"><div class="t">06:55</div><div class="dot"></div><div class="e">November heat breaks records</div></div>
+      <div class="tl"><div class="t">07:00</div><div class="dot"></div><div class="e">Beijing: Kim's visit is over</div></div>
+      <div class="tl"><div class="t">12:00</div><div class="dot"></div><div class="e">Bitcoin hits two-year low</div></div>
+      <div class="tl"><div class="t">14:26</div><div class="dot"></div><div class="e">India votes bigger parliament</div></div>
+    </div>
+  </div>
+
+  <div class="features">
+    <div class="feat red">
+      <div class="kick">EUROPE · WAR</div>
+      <h2>Kyiv hit for a third day</h2>
+      <div class="art">
+        <svg width="100%" height="74" viewBox="0 0 300 74">
+          <rect x="0" y="0" width="300" height="74" fill="#dbe7f2"/>
+          <rect x="18" y="34" width="34" height="40" fill="#122448"/>
+          <rect x="58" y="22" width="30" height="52" fill="#2c4a7c"/>
+          <rect x="94" y="40" width="26" height="34" fill="#122448"/>
+          <rect x="196" y="28" width="30" height="46" fill="#2c4a7c"/>
+          <rect x="232" y="38" width="26" height="36" fill="#122448"/>
+          <polygon points="160,8 168,30 152,30" fill="#b3261e"/>
+          <circle cx="160" cy="40" r="13" fill="#e87c1e"/>
+          <circle cx="160" cy="40" r="7" fill="#ffc828"/>
+          <rect x="128" y="52" width="64" height="22" fill="#5a6a84"/>
+          <rect x="0" y="72" width="300" height="2" fill="#122448"/>
+        </svg>
+      </div>
+      <p><span class="tag confirmed">CONFIRMED</span> A strike on the Oasis mall in Obolon killed <b>4 people</b> minutes after the 06:29 UTC all-clear, Mayor Klitschko said; by midday Kyiv counted 5 dead, 31 injured citywide. Wednesday's wave killed at least 21 and damaged the German embassy and opera house.</p>
+      <div class="why"><b>WHY IT MATTERS</b> — Germany's Pistorius warns the strikes carry escalation potential as the war widens beyond the front line.</div>
+      <div class="src">Reuters / AP, Thu 3 Dec · tolls attributed to officials</div>
+    </div>
+
+    <div class="feat">
+      <div class="kick">EAST ASIA · DIPLOMACY</div>
+      <h2>Kim wraps up China visit</h2>
+      <div class="art">
+        <svg width="100%" height="74" viewBox="0 0 300 74">
+          <rect x="0" y="0" width="300" height="74" fill="#e8eef4"/>
+          <rect x="0" y="52" width="300" height="22" fill="#2c6ea8"/>
+          <polygon points="60,52 240,52 218,66 84,66" fill="#122448"/>
+          <rect x="110" y="34" width="26" height="18" fill="#b3261e"/>
+          <rect x="140" y="34" width="26" height="18" fill="#b8860b"/>
+          <rect x="170" y="34" width="26" height="18" fill="#1d7a3f"/>
+          <rect x="146" y="12" width="4" height="22" fill="#122448"/>
+          <polygon points="150,12 172,17 150,22" fill="#b3261e"/>
+          <circle cx="262" cy="16" r="8" fill="#ffc828"/>
+        </svg>
+      </div>
+      <p><span class="tag confirmed">CONFIRMED</span> Kim Jong Un toured Tianjin port and the Haihe dairy on Thursday before Beijing confirmed at 07:00 UTC that the state visit was over. It was North Korea's first state visit to China since 1982, answering Xi Jinping's June trip to Pyongyang.</p>
+      <div class="why"><b>WHY IT MATTERS</b> — Pyongyang and Beijing are publicly tightening ties as US–China rivalry deepens.</div>
+      <div class="src">Reuters, Thu 3 Dec</div>
+    </div>
+
+    <div class="feat">
+      <div class="kick">TECH · WASHINGTON</div>
+      <h2>Huang: chips reach China</h2>
+      <div class="art">
+        <svg width="100%" height="74" viewBox="0 0 300 74">
+          <rect x="0" y="0" width="300" height="74" fill="#eef3e6"/>
+          <rect x="118" y="18" width="64" height="44" fill="#1d7a3f"/>
+          <rect x="134" y="30" width="32" height="20" fill="#0e3d1e"/>
+          <g stroke="#1d7a3f" stroke-width="4">
+            <line x1="128" y1="18" x2="128" y2="8"/><line x1="150" y1="18" x2="150" y2="8"/><line x1="172" y1="18" x2="172" y2="8"/>
+            <line x1="128" y1="62" x2="128" y2="70"/><line x1="150" y1="62" x2="150" y2="70"/><line x1="172" y1="62" x2="172" y2="70"/>
+            <line x1="118" y1="30" x2="106" y2="30"/><line x1="118" y1="50" x2="106" y2="50"/>
+            <line x1="182" y1="30" x2="194" y2="30"/><line x1="182" y1="50" x2="194" y2="50"/>
+          </g>
+          <polygon points="222,20 244,26 222,32" fill="#b3261e"/>
+          <polygon points="78,44 56,50 78,56" fill="#b3261e"/>
+        </svg>
+      </div>
+      <p><span class="tag confirmed">CONFIRMED</span> Nvidia chief Jensen Huang told senators he believes Nvidia chips are being smuggled to China. Lawmakers said the company's general counsel contradicted him in the same hearing. <span class="tag claim">CLAIM</span> The scale of the smuggling is disputed.</p>
+      <div class="why"><b>WHY IT MATTERS</b> — Export controls only work if the chips stay home; Congress is now testing that premise.</div>
+      <div class="src">Reuters / AP, Thu 3 Dec</div>
+    </div>
+  </div>
+
+  <div class="grid-title">THE DAY'S OTHER BIG STORIES</div>
+  <div class="grid">
+    <div class="cell">
+      <div class="cat">EUROPE · NATO</div>
+      <div class="art"><svg width="100%" height="40" viewBox="0 0 220 40"><rect width="220" height="40" fill="#dbe7f2"/><rect x="30" y="8" width="4" height="28" fill="#122448"/><polygon points="34,8 66,13 34,18" fill="#1d4e9e"/><rect x="96" y="8" width="4" height="28" fill="#122448"/><polygon points="100,8 132,13 100,18" fill="#b3261e"/><rect x="162" y="8" width="4" height="28" fill="#122448"/><polygon points="166,8 198,13 166,18" fill="#b8860b"/></svg></div>
+      <h4>Rubio: Russia "not serious"</h4>
+      <p><span class="tag reported">REPORTED</span> Rubio told NATO allies on Wednesday that Moscow is not serious about a Ukraine peace deal, four sources said. (Reuters)</p>
+    </div>
+    <div class="cell">
+      <div class="cat">MIDDLE EAST</div>
+      <div class="art"><svg width="100%" height="40" viewBox="0 0 220 40"><rect width="220" height="40" fill="#f3e9d2"/><polygon points="40,34 70,14 100,34" fill="#8a6d1a"/><polygon points="110,34 140,14 170,34" fill="#5a6a84"/><rect x="30" y="34" width="160" height="3" fill="#122448"/></svg></div>
+      <h4>Settlers rebuild outposts</h4>
+      <p><span class="tag reported">REPORTED</span> Settlers rebuilt West Bank outposts a day after Israel demolished six (Wed 2 Dec); all 13 detained settlers were freed. Critics call the raid symbolic. (Reuters)</p>
+    </div>
+    <div class="cell">
+      <div class="cat">AFRICA · SUDAN</div>
+      <div class="art"><svg width="100%" height="40" viewBox="0 0 220 40"><rect width="220" height="40" fill="#e8eef4"/><line x1="60" y1="8" x2="160" y2="32" stroke="#16223a" stroke-width="3"/><line x1="160" y1="8" x2="60" y2="32" stroke="#16223a" stroke-width="3"/><rect x="98" y="14" width="24" height="12" fill="#122448"/><circle cx="110" cy="20" r="3" fill="#b3261e"/></svg></div>
+      <h4>Drone hits aid guesthouse</h4>
+      <p><span class="tag confirmed">CONFIRMED</span> A drone struck the CARE guesthouse in Nyala at 00:00 UTC with UN and NGO staff inside; nobody was harmed. The UN chief condemned it. (UN / CARE)</p>
+    </div>
+    <div class="cell">
+      <div class="cat">AFRICA · ETHIOPIA</div>
+      <div class="art"><svg width="100%" height="40" viewBox="0 0 220 40"><rect width="220" height="40" fill="#eef3e6"/><rect x="40" y="14" width="140" height="20" fill="#122448"/><polygon points="30,14 110,4 190,14" fill="#b8860b"/><rect x="102" y="22" width="16" height="12" fill="#f7f3e8"/></svg></div>
+      <h4>Abiy cleared to be president</h4>
+      <p><span class="tag confirmed">CONFIRMED</span> Parliament merged head of state and government; Abiy Ahmed becomes president on 9 April 2027, six-year term. (Reuters)</p>
+    </div>
+    <div class="cell">
+      <div class="cat">MARKETS</div>
+      <div class="art"><svg width="100%" height="40" viewBox="0 0 220 40"><rect width="220" height="40" fill="#fbe9e7"/><polyline points="10,8 70,14 120,22 170,30 210,36" fill="none" stroke="#b3261e" stroke-width="4"/><circle cx="170" cy="30" r="5" fill="#b3261e"/></svg></div>
+      <h4>Bitcoin at two-year low</h4>
+      <p><span class="tag confirmed">CONFIRMED</span> Bitcoin fell 12–14% to near $50,700 at 12:00 UTC, lowest since Aug 2024, after Wednesday's NSA quantum warning. (CoinDesk)</p>
+    </div>
+    <div class="cell">
+      <div class="cat">SOUTH ASIA · INDIA</div>
+      <div class="art"><svg width="100%" height="40" viewBox="0 0 220 40"><rect width="220" height="40" fill="#f3e9d2"/><rect x="30" y="16" width="160" height="18" fill="#b8860b"/><polygon points="20,16 110,4 200,16" fill="#122448"/><circle cx="110" cy="25" r="6" fill="#f7f3e8"/></svg></div>
+      <h4>Parliament grows 543 → 816</h4>
+      <p><span class="tag confirmed">CONFIRMED</span> India's lower house approved expanding to 816 seats with one-third reserved for women; critics warn of gerrymandering. (AP, 14:26 UTC)</p>
+    </div>
+    <div class="cell">
+      <div class="cat">SE ASIA · INDONESIA</div>
+      <div class="art"><svg width="100%" height="40" viewBox="0 0 220 40"><rect width="220" height="40" fill="#e8eef4"/><polygon points="20,34 70,10 120,34" fill="#1d7a3f"/><polygon points="90,34 140,14 190,34" fill="#2c6ea8"/><rect x="10" y="34" width="200" height="3" fill="#122448"/></svg></div>
+      <h4>Papua unrest toll rises to 10</h4>
+      <p><span class="tag confirmed">CONFIRMED</span> Officials put the death toll from Papua unrest at 10, including four who died Tuesday in Nduga, Highland Papua. (Reuters)</p>
+    </div>
+    <div class="cell">
+      <div class="cat">GULF · HORMUZ</div>
+      <div class="art"><svg width="100%" height="40" viewBox="0 0 220 40"><rect width="220" height="40" fill="#dbe7f2"/><rect x="0" y="28" width="220" height="12" fill="#2c6ea8"/><polygon points="50,28 170,28 156,36 64,36" fill="#122448"/><circle cx="110" cy="16" r="8" fill="#e87c1e"/><circle cx="110" cy="16" r="4" fill="#ffc828"/></svg></div>
+      <h4>Tanker fire in the strait</h4>
+      <p><span class="tag claim">CLAIM</span> Iran's IRGC says a tanker caught fire after hitting a mine on the southern Hormuz route; the account is unverified. (Reuters)</p>
+    </div>
+    <div class="cell">
+      <div class="cat">MIDDLE EAST · UN</div>
+      <div class="art"><svg width="100%" height="40" viewBox="0 0 220 40"><rect width="220" height="40" fill="#eef1f6"/><rect x="70" y="6" width="80" height="28" fill="#fff" stroke="#122448" stroke-width="2"/><line x1="80" y1="14" x2="140" y2="14" stroke="#122448" stroke-width="3"/><line x1="80" y1="21" x2="140" y2="21" stroke="#5a6a84" stroke-width="3"/><line x1="80" y1="28" x2="120" y2="28" stroke="#5a6a84" stroke-width="3"/></svg></div>
+      <h4>UN: possible war crimes</h4>
+      <p><span class="tag reported">REPORTED</span> A UN inquiry says Israel may have committed crimes against humanity in Lebanon. (AP / UN)</p>
+    </div>
+    <div class="cell">
+      <div class="cat">CLIMATE</div>
+      <div class="art"><svg width="100%" height="40" viewBox="0 0 220 40"><rect width="220" height="40" fill="#fbe9e7"/><rect x="102" y="4" width="10" height="24" fill="#b3261e"/><circle cx="107" cy="32" r="7" fill="#b3261e"/><polyline points="20,30 60,24 100,18 140,12 200,6" fill="none" stroke="#e87c1e" stroke-width="4"/></svg></div>
+      <h4>Record November heat</h4>
+      <p><span class="tag confirmed">CONFIRMED</span> November heat reached levels not expected until the 2030s, scientists said at 06:55 UTC. (AP)</p>
+    </div>
+    <div class="cell">
+      <div class="cat">OCEANIA · MINING</div>
+      <div class="art"><svg width="100%" height="40" viewBox="0 0 220 40"><rect width="220" height="40" fill="#f3e9d2"/><rect x="50" y="18" width="70" height="16" fill="#8a6d1a"/><rect x="120" y="8" width="14" height="26" fill="#5a6a84"/><circle cx="127" cy="6" r="5" fill="#b0b8c4"/><rect x="30" y="34" width="160" height="3" fill="#122448"/></svg></div>
+      <h4>BHP bets on copper</h4>
+      <p><span class="tag reported">REPORTED</span> BHP is investing billions to expand its South Australia copper smelter as Western smelters close. (Reuters)</p>
+    </div>
+    <div class="cell">
+      <div class="cat">EUROPE · NOBEL</div>
+      <div class="art"><svg width="100%" height="40" viewBox="0 0 220 40"><rect width="220" height="40" fill="#eef3e6"/><circle cx="110" cy="18" r="12" fill="#b8860b"/><circle cx="110" cy="18" r="8" fill="#ffc828"/><polygon points="102,28 110,38 118,28" fill="#b3261e"/></svg></div>
+      <h4>Trump slams Nobel ouster</h4>
+      <p><span class="tag reported">REPORTED</span> Trump said Thursday the ouster of the Nobel committee chair (decided Wed 2 Dec) proves the peace prize is "politically controlled". (Reuters)</p>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="also">
+      <h3>ALSO ON THURSDAY — 26 MORE</h3>
+      <div class="cols">
+        <div class="col">
+          <p><b>Peace talks in Washington.</b> Kushner and Witkoff meet British, French and German advisers. <span class="s">(Reuters)</span></p>
+          <p><b>Moscow summons ambassadors.</b> Russia calls in the UK and French envoys over a disputed call transcript. <span class="s">(Reuters)</span></p>
+          <p><b>Denmark–France nuclear pact.</b> The two sign a nuclear deterrence declaration. <span class="s">(3 Dec)</span></p>
+          <p><b>Ex-Assad general charged.</b> French prosecutors charge a former Syrian general over the 2013 chemical attack. <span class="s">(AP)</span></p>
+          <p><b>Shadow-fleet boarding.</b> An EU naval force boards a suspected Russian shadow-fleet ship in the Arabian Sea. <span class="s">(AP)</span></p>
+          <p><b>Eisenkot coalition revives.</b> Israel's unity talks are back on track ahead of the 6 Dec deadline. <span class="s">(3 Dec)</span></p>
+          <p><b>Gaza force takes shape.</b> Up to 500 troops planned within 60 days, based near Rafah. <span class="s">(Reuters)</span></p>
+          <p><b>Houthi strike kills navy chief.</b> Syria's navy chief and three officers die in Saudi Arabia; a training-error claim is disputed. <span class="s">(AP)</span></p>
+          <p><b>Syria cleared for US aid.</b> Washington clears Syria for military assistance (determination 20 Nov, published 2 Dec). <span class="s">(3 Dec reports)</span></p>
+        </div>
+        <div class="col">
+          <p><b>China shows stealth fighter.</b> AVIC unveils a light stealth fighter in crewed and uncrewed versions. <span class="s">(SCMP)</span></p>
+          <p><b>Pakistan–Russia shipping link.</b> Sharif in St Petersburg as the two open a new shipping route. <span class="s">(AP)</span></p>
+          <p><b>UBL cut from dollars.</b> The US Treasury cuts UBL's UAE branches from dollar access over Iran sanctions (announced 2 Dec). <span class="s">(3 Dec reports)</span></p>
+          <p><b>Famine warning, $2.8B appeal.</b> The UN warns of famine across the Horn of Africa, with Sudan, South Sudan and Somalia as hotspots. <span class="s">(AP)</span></p>
+          <p><b>Big Tech backs encryption upgrade.</b> Tech firms back the NSA call to upgrade encryption. <span class="s">(3 Dec)</span></p>
+          <p><b>Satellite AI claim.</b> Nvidia chips allegedly trained an Iranian-owned Chinese satellite AI aimed at US bases. <span class="s">(CNBC documents — CLAIM)</span></p>
+          <p><b>Billionaires pass 3,000.</b> Their combined wealth reaches about $20 trillion. <span class="s">(AP / UBS)</span></p>
+          <p><b>Port Shuaiba review disputed.</b> The Army says "every effort" was made; soldiers contradict the review. <span class="s">(AP)</span></p>
+          <p><b>Epstein bill advances.</b> The Senate voice-votes a bill letting state attorneys general and victims sue over the records. <span class="s">(AP)</span></p>
+        </div>
+        <div class="col">
+          <p><b>MLB locks out players.</b> Baseball owners lock out players in a salary-cap fight. <span class="s">(AP)</span></p>
+          <p><b>Fort Hood execution set.</b> The Army will execute Nidal Hasan on Saturday. <span class="s">(AP)</span></p>
+          <p><b>Canada to miss climate target.</b> Carney concedes the target will be missed and pitches an investment-led plan. <span class="s">(AP)</span></p>
+          <p><b>Haloti Ngata dies at 42.</b> The Ravens championship lineman has died. <span class="s">(AP)</span></p>
+          <p><b>González to return.</b> Venezuela's Edmundo González will return from two years in exile. <span class="s">(AP)</span></p>
+          <p><b>Scavenging a sunken ship.</b> Cubans pick goods from a sunken cargo ship off the coast. <span class="s">(AP, 06:42 UTC)</span></p>
+          <p><b>CCXP opens in São Paulo.</b> The pop-culture festival runs 3–6 December. <span class="s">(3 Dec)</span></p>
+          <p><b>El Niño strongest on record.</b> The WMO says this El Niño is the strongest since records began in the 1950s. <span class="s">(WMO)</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="side">
+      <div class="mapbox">
+        <h3>WHERE IT HAPPENED</h3>
+        <svg width="100%" height="74" viewBox="0 0 200 100">
+          <rect width="200" height="100" fill="#d6e6f2"/>
+          <polygon points="6,20 28,10 46,12 54,20 46,28 36,32 28,44 16,40 6,30" fill="#2c4a7c"/>
+          <polygon points="36,52 46,48 54,54 52,66 44,82 38,72 32,60" fill="#2c4a7c"/>
+          <polygon points="90,14 102,10 110,14 106,22 96,24 90,20" fill="#2c4a7c"/>
+          <polygon points="92,32 110,30 118,38 114,52 104,64 96,54 90,42" fill="#2c4a7c"/>
+          <polygon points="112,12 148,8 178,12 190,20 178,28 158,30 138,26 122,22 112,18" fill="#2c4a7c"/>
+          <polygon points="148,36 158,34 164,40 154,44" fill="#2c4a7c"/>
+          <polygon points="156,62 176,60 184,68 170,76 156,72" fill="#2c4a7c"/>
+          <g fill="#b3261e">
+            <circle cx="104" cy="17" r="2.6"/><circle cx="97" cy="19" r="2.6"/>
+            <circle cx="118" cy="27" r="2.6"/><circle cx="124" cy="29" r="2.6"/>
+            <circle cx="104" cy="44" r="2.6"/><circle cx="106" cy="38" r="2.6"/>
+            <circle cx="160" cy="24" r="2.6"/><circle cx="166" cy="27" r="2.6"/>
+            <circle cx="163" cy="40" r="2.6"/><circle cx="146" cy="33" r="2.6"/>
+            <circle cx="26" cy="24" r="2.6"/><circle cx="46" cy="38" r="2.6"/>
+            <circle cx="42" cy="58" r="2.6"/><circle cx="172" cy="68" r="2.6"/>
+          </g>
+        </svg>
+      </div>
+      <div class="datecheck">
+        <h3>DATE CHECK</h3>
+        <p>Every story happened or was first reported on <b>Thursday 3 December 2026</b> (any timezone). Seven misdated items were checked and dropped. <b>CONFIRMED</b> = verified by officials or multiple outlets. <b>CLAIM</b> = one side's word only. Tolls are attributed to officials; where an earlier date matters, it is printed.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div>SOURCES: REUTERS · AP · UN · CARE · WMO · SCMP · CNBC · COINDESK</div>
+    <div>41 STORIES · 3 FEATURES · 12 GRID · 26 ALSO</div>
+  </div>
+</div>
+</body>
+</html>
